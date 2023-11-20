@@ -75,7 +75,7 @@ perl table_annovar.pl data/test_VEP.vcf hg38 --buildver hg38 --out test_VEP --re
 
 ***
 
-### Annotating Stars (https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/, https://www.nejm.org/doi/10.1056/NEJMsr1406261)
+### Annotating Stars [review status](https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/), [stars ref](https://www.nejm.org/doi/10.1056/NEJMsr1406261)
 ```
 1 = 'criteria_provided,_single_submitter','criteria_provided,_conflicting_interpretations'
 2 = 'criteria_provided,_multiple_submitters'
@@ -86,7 +86,7 @@ perl table_annovar.pl data/test_VEP.vcf hg38 --buildver hg38 --out test_VEP --re
 
 ***
 
-### Re-calculation adjustments (https://onlinelibrary.wiley.com/doi/10.1002/humu.23626)
+### Re-calculation [adjustments](https://onlinelibrary.wiley.com/doi/10.1002/humu.23626)
 ```
 if criterion is NF1|SS1|DEL1|DEL2|DUP1|IC1 then PVS1=1
 if criterion is NF3|NF5|SS3|SS5|SS8|SS10|DEL4|DEL8|DEL6|DEL10|DUP3|IC2 then PVS1 = 0; PS = PS+1
