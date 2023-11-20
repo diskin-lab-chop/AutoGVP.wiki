@@ -1,5 +1,5 @@
 # User Guide
-### Step by step workflow (CAVATICA)
+# Step by step workflow (CAVATICA)
 * Run the [Kids First Germline Annotation Workflow](https://github.com/kids-first/kf-germline-workflow/blob/v0.4.4/docs/GERMLINE_SNV_ANNOT_README.md) first.
 This workflow currently annotates variants with ClinVar (2022-05-07).
 * Run the [Pathogenicity Preprocessing Workflow](https://github.com/d3b-center/D3b-Pathogenicity-Preprocessing), which performs ANNOVAR with InterVar and AutoPVS1 annotations.
