@@ -26,8 +26,8 @@ python3 D3b-DGD-Collaboration/scripts/update_gene_symbols.py -g hgnc_complete_se
 ```
 
 #### What is the recommended `conflict_res` option?
-We have ```most_severe``` and ```latest``` as options when running ```run_autogvp.sh``` as to allow the user to tailor for their use-case. Although, we have not seen major differences from our testing, there may be some more specific cases where this matters.  
-The default is to use the “latest” submission based on the assumption that technology and methods get better over time (re: variant predictions). 
+We have ```most_severe``` and ```latest``` as options when running ```run_autogvp.sh``` as to allow the user to tailor for their use-case. Although we have not seen major differences from our testing, there may be some more specific cases where this matters.
+The default is to use the “latest” submission based on the assumption that technology and methods get better over time (re: variant predictions).
 However, if the latest entries are deposited around the same time period in the ClinVar database, it may be more appropriate to use the ```most_severe```. 
 We strongly recommend manual inspection for genes of interest.
 
