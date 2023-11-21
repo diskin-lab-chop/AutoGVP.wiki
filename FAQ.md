@@ -32,7 +32,7 @@ However, if the latest entries are deposited around the same time period in the 
 We strongly recommend manual inspection for genes of interest.
 
 #### How can I create my own Concept ID list?
-You can find a current list of MedGen Concept IDs and their associated diseases in the `MedGenIDMappings.txt.gz` file [here](https://ftp.ncbi.nlm.nih.gov/pub/medgen/`) and filter on diseases of interest.
+You can find a current list of MedGen Concept IDs and their associated diseases in the `MedGenIDMappings.txt.gz` file [here](https://ftp.ncbi.nlm.nih.gov/pub/medgen/) and filter on diseases of interest.
 Provide this file as a text file of Concept IDs with no column header.
 We provide a [CPG-associated Concept ID list](https://github.com/diskin-lab-chop/AutoGVP/blob/main/data/clinvar_cpg_concept_ids.txt) in the `data/` folder.
 
