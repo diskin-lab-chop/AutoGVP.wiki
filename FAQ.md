@@ -9,6 +9,12 @@ Currently, the [default filtering](https://github.com/diskin-lab-chop/AutoGVP/bl
 cmd="bcftools view -f 'PASS,.' $vcf_file"
 ```
 
+#### What if I want to use a different version of ClinVar database or submission files?
+You can use any version of the ClinVar database when using the "custom" workflow.
+Simply download the `clinvar.vcf.gz` file and place into the `/data` directory.
+You can run the `download_db_files.sh` separately to download the required variant submissions files (`variant_summary.txt` and `submission_summary.txt`), and place them into the `/data` directory.
+AutoGVP will automatically detect that these are in the `/data` folder and will not download new ones if present.
+
 #### Why do you recommend lift over of AutoPVS1 gene symbols if not using VEP v104?
 As of AutoGVP v.0.4.1, AutoPVS1 hg38 uses gene symbols from VEP 104.
 Therefore, we recommended to either run VEP v104 to ensure optimal tool compatibility. 
