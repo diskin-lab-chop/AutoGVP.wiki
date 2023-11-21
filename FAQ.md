@@ -1,0 +1,28 @@
+### Frequently Asked Questions (FAQ)
+#### AutoGVP is running too slow. How can I improve this run-time?
+The runtime varies and is machine-specific, but there are multiple ways to decrease runtime. 
+You can try to add more stringent filters for your vcf when running ```01-filter_vcf.sh```. 
+Currently, the [default filtering](https://github.com/diskin-lab-chop/AutoGVP/blob/2e6ffb69305de91a645f3f8343fdc00f7280e280/scripts/01-filter_vcf.sh#L19) retains only ```PASS``` variants, but users can add additional criteria such as read depth and allele frequencies.
+
+```bash
+# define default filters
+cmd="bcftools view -f 'PASS,.' $vcf_file"
+```
+
+#### Why do you recommend lift over of AutoPVS1 gene symbols if not using VEP v104?
+As of AutoGVP v.0.4.1, AutoPVS1 hg38 uses gene symbols from VEP 104.
+Therefore, we recommended to either run VEP v104 to ensure optimal tool compatibility. 
+Alternatively, if using VEP > v104, we recommend to lift over the gene symbols in the `PVS1.level` file located in the AutoPVS1 data folder using this [custom python script](https://github.com/d3b-center/D3b-DGD-Collaboration/blob/main/scripts/update_gene_symbols.py) where `hgnc_tsv` is the gene name database TSV file from the monthly HGNC server [here](https://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/tsv/). 
+
+Example command, with results used to replace `PVS1.level` file:
+```python
+python3 D3b-DGD-Collaboration/scripts/update_gene_symbols.py -g hgnc_complete_set_2021-06-01.txt -f PVS1.level -z GENE level -u GENE -o results --explode_records 2> old_new.log
+```
+
+#### What is the recommended `conflict_res` option?
+We have ```severe``` and ```last``` as options when running ```run_autogvp.sh``` as to allow the user to tailor for their use-case. Although, we have not seen major differences from our testing, there may be some more specific cases where this matters.  As a default we have “latest” based on the assumption that technology and methods get better over time (re: variant predictions). However, sometimes, especially if the latest entries are deposited close to each other in the clinVar database, it may be more appropriate to use the ```severe```. We recommend manual inspection for genes of interest.
+
+#### Why is there a CAVATICA version?
+CAVATICA is a open and public cloud-based tool that uses our workflow based on upstream Kids First workflows([Germline SNV Annotations](https://github.com/kids-first/kf-germline-workflow/blob/v0.4.4/docs/GERMLINE_SNV_ANNOT_README.md), [Pathogenicity-Preprocessing](https://github.com/d3b-center/D3b-Pathogenicity-Preprocessing)).
+The Kids First germline harmonization workflow contains custom annotations.
+This workflow is intended for users that wish to apply the standard KidsFirst workflows to their data or AutoGVP to harmonized Kids First datasets. 
