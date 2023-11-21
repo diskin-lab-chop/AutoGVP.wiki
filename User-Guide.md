@@ -121,7 +121,7 @@ Based on [review status](https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status
 ***
 
 ### AutoGVP InterVar adjustments 
-Based on [Abou Tayoun, et. al. 2018](https://onlinelibrary.wiley.com/authored-by/Abou+Tayoun/Ahmad+N.)(https://onlinelibrary.wiley.com/doi/10.1002/humu.23626)
+Based on [Abou Tayoun, et. al. 2018](https://onlinelibrary.wiley.com/doi/10.1002/humu.23626)
 
 ```
 if criterion is NF1|SS1|DEL1|DEL2|DUP1|IC1 then PVS1=1
