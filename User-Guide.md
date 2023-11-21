@@ -30,7 +30,13 @@ perl table_annovar.pl data/test_VEP.vcf hg38 --buildver hg38 --out test_VEP --re
 
 #### Run AutoGVP for the custom workflow
 
-Run the AutoGVP wrapper script using `--workflow="custom"`.
+1. Run `select-clinVar-submissions.R`:
+
+```
+Rscript scripts/select-clinVar-submissions.R --variant_summary data/variant_summary.txt.gz --submission_summary data/submission_summary.txt.gz --outdir results --conceptID_list data/clinvar_cpg_concept_ids.txt --conflict_res "latest"
+```
+
+2. Run the AutoGVP wrapper script using `--workflow="custom"`.
 Example command:
 ```bash
 bash run_autogvp.sh --workflow="custom" \
@@ -55,7 +61,12 @@ bash run_autogvp.sh --workflow="custom" \
 1. Run the [Kids First Germline Annotation Workflow](https://github.com/kids-first/kf-germline-workflow/blob/v0.4.4/docs/GERMLINE_SNV_ANNOT_README.md) first.
 This workflow currently annotates variants with ClinVar (2022-05-07).
 2. Run the [Pathogenicity Preprocessing Workflow](https://github.com/d3b-center/D3b-Pathogenicity-Preprocessing), which performs ANNOVAR with InterVar and AutoPVS1 annotations.
-3. Run AutoGVP wrapper script using `--workflow="cavatica"`.
+3. Run `select-clinVar-submissions.R`:
+
+```
+Rscript scripts/select-clinVar-submissions.R --variant_summary data/variant_summary.txt.gz --submission_summary data/submission_summary.txt.gz --outdir results --conceptID_list data/clinvar_cpg_concept_ids.txt --conflict_res "latest"
+```
+4. Run AutoGVP wrapper script using `--workflow="cavatica"`.
 Example command:
 ```bash
 bash run_autogvp.sh --workflow="cavatica" \
