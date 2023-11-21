@@ -2,7 +2,7 @@
 #### AutoGVP is running too slow. How can I improve this run-time?
 The runtime varies and is machine-specific, but there are multiple ways to decrease runtime. 
 You can try to add more stringent filters for your vcf when running ```01-filter_vcf.sh```. 
-Currently, the [default filtering](https://github.com/diskin-lab-chop/AutoGVP/blob/2e6ffb69305de91a645f3f8343fdc00f7280e280/scripts/01-filter_vcf.sh#L19) retains only ```PASS``` variants, but users can add additional criteria such as read depth and allele frequencies.
+Currently, the [default filtering](https://github.com/diskin-lab-chop/AutoGVP/blob/2e6ffb69305de91a645f3f8343fdc00f7280e280/scripts/01-filter_vcf.sh#L19) retains only ```PASS``` variants, but users can add additional criteria such as read depth and allele frequencies to filter out common variants.
 
 ```bash
 # define default filters
@@ -30,6 +30,11 @@ We have ```most_severe``` and ```latest``` as options when running ```run_autogv
 The default is to use the “latest” submission based on the assumption that technology and methods get better over time (re: variant predictions).
 However, if the latest entries are deposited around the same time period in the ClinVar database, it may be more appropriate to use the ```most_severe```. 
 We strongly recommend manual inspection for genes of interest.
+
+#### How can I create my own Concept ID list?
+You can find a current list of MedGen Concept IDs and their associated diseases in the `MedGenIDMappings.txt.gz` file [here](https://ftp.ncbi.nlm.nih.gov/pub/medgen/`) and filter on diseases of interest.
+Provide this file as a text file of Concept IDs with no column header.
+We provide a [CPG-associated Concept ID list](https://github.com/diskin-lab-chop/AutoGVP/blob/main/data/clinvar_cpg_concept_ids.txt) in the `data/` folder.
 
 #### Why is there a CAVATICA version?
 CAVATICA is a open and public cloud-based tool that uses our workflow based on upstream Kids First workflows([Germline SNV Annotations](https://github.com/kids-first/kf-germline-workflow/blob/v0.4.4/docs/GERMLINE_SNV_ANNOT_README.md), [Pathogenicity-Preprocessing](https://github.com/d3b-center/D3b-Pathogenicity-Preprocessing)).
