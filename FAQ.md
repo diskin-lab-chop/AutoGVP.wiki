@@ -26,7 +26,10 @@ python3 D3b-DGD-Collaboration/scripts/update_gene_symbols.py -g hgnc_complete_se
 ```
 
 #### What is the recommended `conflict_res` option?
-We have ```severe``` and ```last``` as options when running ```run_autogvp.sh``` as to allow the user to tailor for their use-case. Although, we have not seen major differences from our testing, there may be some more specific cases where this matters.  As a default we have “latest” based on the assumption that technology and methods get better over time (re: variant predictions). However, sometimes, especially if the latest entries are deposited close to each other in the clinVar database, it may be more appropriate to use the ```severe```. We recommend manual inspection for genes of interest.
+We have ```most_severe``` and ```latest``` as options when running ```run_autogvp.sh``` as to allow the user to tailor for their use-case. Although, we have not seen major differences from our testing, there may be some more specific cases where this matters.  
+The default is to use the “latest” submission based on the assumption that technology and methods get better over time (re: variant predictions). 
+However, if the latest entries are deposited around the same time period in the ClinVar database, it may be more appropriate to use the ```most_severe```. 
+We strongly recommend manual inspection for genes of interest.
 
 #### Why is there a CAVATICA version?
 CAVATICA is a open and public cloud-based tool that uses our workflow based on upstream Kids First workflows([Germline SNV Annotations](https://github.com/kids-first/kf-germline-workflow/blob/v0.4.4/docs/GERMLINE_SNV_ANNOT_README.md), [Pathogenicity-Preprocessing](https://github.com/d3b-center/D3b-Pathogenicity-Preprocessing)).
