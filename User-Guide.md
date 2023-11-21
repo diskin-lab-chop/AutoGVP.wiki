@@ -107,7 +107,8 @@ filter_criteria='FORMAT/DP>=10 (FORMAT/AD[0:1-])/(FORMAT/DP)>=0.2 (gnomad_3_1_1_
 
 ***
 
-### AutoGVP ClinVar stars Annotation [review status](https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/), [stars ref](https://www.nejm.org/doi/10.1056/NEJMsr1406261)
+### AutoGVP ClinVar star annotation 
+Based on [review status](https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/), [stars ref](https://www.nejm.org/doi/10.1056/NEJMsr1406261)
 
 ```
 1 = 'criteria_provided,_single_submitter','criteria_provided,_conflicting_interpretations'
@@ -119,7 +120,8 @@ filter_criteria='FORMAT/DP>=10 (FORMAT/AD[0:1-])/(FORMAT/DP)>=0.2 (gnomad_3_1_1_
 
 ***
 
-### AutoGVP InterVar adjustments based on [Abou Tayoun, et. al. 2018](https://onlinelibrary.wiley.com/authored-by/Abou+Tayoun/Ahmad+N.)(https://onlinelibrary.wiley.com/doi/10.1002/humu.23626)
+### AutoGVP InterVar adjustments 
+Based on [Abou Tayoun, et. al. 2018](https://onlinelibrary.wiley.com/authored-by/Abou+Tayoun/Ahmad+N.)(https://onlinelibrary.wiley.com/doi/10.1002/humu.23626)
 
 ```
 if criterion is NF1|SS1|DEL1|DEL2|DUP1|IC1 then PVS1=1
