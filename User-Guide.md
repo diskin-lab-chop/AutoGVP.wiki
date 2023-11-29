@@ -1,5 +1,5 @@
 ### AutoGVP input requirements (recommended to place all in the `data/` folder):
-- VEP-, ANNOVAR-, and ClinVar annotated VCF file (`*VEP.vcf`)
+- VEP-, ANNOVAR-, and ClinVar annotated VCF file with multiallelic sites split (`*VEP.vcf`)
 - ANNOVAR multianno file (`*hg38_multianno.txt`)
 - InterVar file (`*intervar.hg38_multianno.txt.intervar`)
 - AutoPVS1 file (`*autopvs1.txt`)
