@@ -21,10 +21,14 @@ Example VEP command - **must have --xref_refseq argument**:
 ```
 bash vep --offline --cache --dir_cache $VEP_CACHEDIR --fasta $VEP_CACHEDIR/GRCh38.fa --use_given_ref --species homo_sapiens --assembly GRCh38 --fork 1 --xref_refseq --hgvs --hgvsg --canonical --symbol --distance 0 --exclude_predicted --flag_pick --lookup_ref --force --input_file filename.vcf --output_file filename_VEP.vcf --format vcf --vcf --no_stats --numbers
 ```
-2. Split multiallelic sites with the following command: ```bcftools norm --threads 4 -m "-any" filename_VEP.vcf | \
+2. Split multiallelic sites
+Example command:
+```
+bcftools norm --threads 4 -m "-any" filename_VEP.vcf | \
 vt normalize - -n -r <reference_fasta> | \
 bgzip -@ 4 -c >  data/test_VEP.vcf  && \
-tabix data/test_VEP.vcf ```
+tabix data/test_VEP.vcf 
+```
 
 3. Run [InterVar](https://github.com/WGLab/InterVar) with the following command: `python InterVar.py -b hg38 -i data/test_VEP.vcf --input_type=VCF -o test_VEP`
 
