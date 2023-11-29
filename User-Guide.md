@@ -10,8 +10,9 @@
 ### Custom input workflow - step by step
 
 #### Setting up input files for the custom workflow
-1. Annotate the germline VCF with [VEP](https://github.com/Ensembl/ensembl-vep).
+1. Annotate the germline VCF with [VEP](https://github.com/Ensembl/ensembl-vep) and any additional desired annotations, including control population allele frequencies, such as gnomAD.
 Note: It is recommended to run VEP 104 to ensure optimal tool compatibility since AutoPVS1 hg38 uses gene symbols from VEP 104.
+
 
 If using VEP > 104, it is recommended to lift over the gene symbols in the `PVS1.level` file. 
 More information [here](https://github.com/diskin-lab-chop/AutoGVP/wiki/FAQ#why-do-you-recommend-lift-over-of-autopvs1-gene-symbols-if-not-using-vep-v104).
@@ -20,11 +21,10 @@ Example VEP command - **must have --xref_refseq argument**:
 ```
 bash vep --offline --cache --dir_cache $VEP_CACHEDIR --fasta $VEP_CACHEDIR/GRCh38.fa --use_given_ref --species homo_sapiens --assembly GRCh38 --fork 1 --xref_refseq --hgvs --hgvsg --canonical --symbol --distance 0 --exclude_predicted --flag_pick --lookup_ref --force --input_file filename.vcf --output_file filename_VEP.vcf --format vcf --vcf --no_stats --numbers
 ```
+2. Run [InterVar](https://github.com/WGLab/InterVar) with the following command: `python InterVar.py -b hg38 -i data/test_VEP.vcf --input_type=VCF -o test_VEP`
 
-2. Run [ANNOVAR](https://annovar.openbioinformatics.org/en/latest/) with the following options in order to create ANNOVAR annotated file using VCF input: `perl
+3. Run [ANNOVAR](https://annovar.openbioinformatics.org/en/latest/) with the following options in order to create ANNOVAR annotated file using VCF input: `perl
 perl table_annovar.pl data/test_VEP.vcf hg38 --buildver hg38 --out test_VEP --remove --protocol gnomad211_exome,gnomad211_genome --operation f,f --vcfinput`
-
-3. Run [InterVar](https://github.com/WGLab/InterVar) with the following command: `python InterVar.py -b hg38 -i data/test_VEP.vcf --input_type=VCF -o test_VEP`
 
 4. Run [AutoPVS1 v2.0](https://github.com/JiguangPeng/autopvs1/releases/tag/v2.0)
 
