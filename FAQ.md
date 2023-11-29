@@ -36,7 +36,7 @@ You can find a current list of MedGen Concept IDs and their associated diseases 
 Provide this file as a text file of Concept IDs with no column header.
 We provide two Concept ID lists in the `data/` folder: 
 1. A [full disease Concept ID list](https://github.com/diskin-lab-chop/AutoGVP/blob/main/data/clinvar_all_disease_concept_ids.txt) pulled from the `disease_names` text file on the [ClinVar FTP](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/). This file was filtered for IDs for which `Category == "disease"`, and disease IDs associated with `"Not specified"` and `"Not provided"` were removed.    
-2. A [CPG-associated Concept ID list](https://github.com/diskin-lab-chop/AutoGVP/blob/main/data/clinvar_cpg_concept_ids.txt), including only those concept IDs associated with variants in 214 cancer predisposition genes. Gene-concept ID associations can be pulled from the `gene_condition_source_id` text file on the ClinVar FTP. 
+2. A [CPG-associated Concept ID list](https://github.com/diskin-lab-chop/AutoGVP/blob/main/data/clinvar_cpg_concept_ids.txt), including only those concept IDs associated with variants in [214 cancer predisposition genes](https://github.com/diskin-lab-chop/AutoGVP/blob/main/data/cancer-predisposition-genes.txt). Gene-concept ID associations can be pulled from the `gene_condition_source_id` text file on the ClinVar FTP. 
 
 Both lists were derived from ClinVar FTP files pulled on 10/05/2023. 
 
