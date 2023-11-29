@@ -34,7 +34,11 @@ We strongly recommend manual inspection for genes of interest.
 #### How can I create my own Concept ID list?
 You can find a current list of MedGen Concept IDs and their associated diseases in the `MedGenIDMappings.txt.gz` file [here](https://ftp.ncbi.nlm.nih.gov/pub/medgen/) and filter on diseases of interest.
 Provide this file as a text file of Concept IDs with no column header.
-We provide a [CPG-associated Concept ID list](https://github.com/diskin-lab-chop/AutoGVP/blob/main/data/clinvar_cpg_concept_ids.txt) in the `data/` folder.
+We provide two Concept ID lists in the `data/` folder: 
+1. A [full disease Concept ID list](https://github.com/diskin-lab-chop/AutoGVP/blob/main/data/clinvar_all_disease_concept_ids.txt) pulled from the `disease_names` file on the [ClinVar FTP](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/). This file was filtered for IDs for which `Category == "disease"`, and disease IDs associated with `"Not specified"` and `"Not provided"` were removed.    
+2. A [CPG-associated Concept ID list](https://github.com/diskin-lab-chop/AutoGVP/blob/main/data/clinvar_cpg_concept_ids.txt), including only those concept IDs associated with variants in 214 cancer predisposition genes. Gene-concept ID associations can be pulled from `gene_condition_source_id.txt` on the ClinVar FTP. 
+
+Both lists were derived from ClinVar FTP files pulled on 10/05/2023. 
 
 #### Why is there a CAVATICA version?
 CAVATICA is a open and public cloud-based tool that uses our workflow based on upstream Kids First workflows([Germline SNV Annotations](https://github.com/kids-first/kf-germline-workflow/blob/v0.4.4/docs/GERMLINE_SNV_ANNOT_README.md), [Pathogenicity-Preprocessing](https://github.com/d3b-center/D3b-Pathogenicity-Preprocessing)).
