@@ -44,7 +44,9 @@ perl table_annovar.pl data/test_VEP.vcf hg38 --buildver hg38 --out test_VEP --re
 ```
 
 5. Run [AutoPVS1 v2.0](https://github.com/JiguangPeng/autopvs1/releases/tag/v2.0)
-
+```
+python autoPVS1_from_VEP_vcf.py --genome_version hg38 --vep_vcf test_VEP.vcf > test_autopvs1.txt
+```
 6. _Optional_: provide a ClinVar VCF file. If not supplied by the user, the most recent ClinVar file will be downloaded with `download_db_files.sh` and used in AutoGVP.
 
 #### Run AutoGVP for the custom workflow
