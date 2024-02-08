@@ -123,7 +123,7 @@ bash run_autogvp.sh --workflow="cavatica" \
 filter_criteria='FORMAT/DP>=10 (FORMAT/AD[0:1-])/(FORMAT/DP)>=0.2 (gnomad_3_1_1_AF_non_cancer<0.001|gnomad_3_1_1_AF_non_cancer=".")'
 ```
 
-**NOTE:** GATK will be changing the nomenclature for missing genotype calls from `.` to `0` ([see here](https://gatk.broadinstitute.org/hc/en-us/articles/6012243429531-GenotypeGVCFs-and-the-death-of-the-dot)). Because missing genotypes will have `FORMAT/DP` set to `0`, we **strongly recommend** including `FORMAT/DP>0` as a minimum filtering criteria to remove these variants.
+**NOTE:** As of [GATK 4.2.3.0](https://github.com/broadinstitute/gatk/pull/7471), the nomenclature for missing genotype calls has changed from `.` to `0` ([see blog post here](https://gatk.broadinstitute.org/hc/en-us/articles/6012243429531-GenotypeGVCFs-and-the-death-of-the-dot)). Because missing genotypes will have `FORMAT/DP` set to `0`, we **strongly recommend** including `FORMAT/DP>0` as a minimum filtering criteria to remove these variants.
 
 3. __Run Pathogenicity Assessment__. The R scripts `02-annotate_variants_CAVATICA_input.R` and `02-annotate_variants_custom_input.R` perform the following steps:
 
