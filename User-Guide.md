@@ -123,6 +123,8 @@ bash run_autogvp.sh --workflow="cavatica" \
 filter_criteria='FORMAT/DP>=10 (FORMAT/AD[0:1-])/(FORMAT/DP)>=0.2 (gnomad_3_1_1_AF_non_cancer<0.001|gnomad_3_1_1_AF_non_cancer=".")'
 ```
 
+**NOTE:** GATK will be changing the nomenclature for missing genotype calls from `.` to `0` ([see here](https://gatk.broadinstitute.org/hc/en-us/articles/6012243429531-GenotypeGVCFs-and-the-death-of-the-dot)). Because missing genotypes will have `FORMAT/DP` set to `0`, we **strongly recommend** including `FORMAT/DP>0` as a minimum filtering criteria to remove these variants.
+
 3. __Run Pathogenicity Assessment__. The R scripts `02-annotate_variants_CAVATICA_input.R` and `02-annotate_variants_custom_input.R` perform the following steps:
 
   1. Read in ClinVar-annotated VCF file
