@@ -43,7 +43,7 @@ python InterVar.py -b hg38 -i data/test_VEP.vcf --input_type=VCF -o test_VEP
 perl table_annovar.pl data/test_VEP.vcf hg38 --buildver hg38 --out test_VEP --remove --protocol gnomad211_exome,gnomad211_genome --operation f,f --vcfinput
 ```
 
-5. Run [AutoPVS1 v2.0](https://github.com/JiguangPeng/autopvs1/releases/tag/v2.0)
+5. Run [D3b-AutoPVS1 v2.0.0](https://github.com/d3b-center/D3b-autoPVS1)
 ```
 python autoPVS1_from_VEP_vcf.py --genome_version hg38 --vep_vcf test_VEP.vcf > test_autopvs1.txt
 ```
