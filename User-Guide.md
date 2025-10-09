@@ -40,8 +40,9 @@ python InterVar.py -b hg38 -i data/test_VEP.vcf --input_type=VCF -o test_VEP
 
 4. Run [ANNOVAR](https://annovar.openbioinformatics.org/en/latest/) with the following options in order to create ANNOVAR annotated file using VCF input: 
 ```
-perl table_annovar.pl data/test_VEP.vcf hg38 --buildver hg38 --out test_VEP --remove --protocol gnomad211_exome,gnomad211_genome --operation f,f --vcfinput
+perl table_annovar.pl data/test_VEP.vcf --buildver {your_favorite_build_version} --out {out_prefix}  --remove --protocol {your_favorite_annotation1, your_favorite_annotation2} --operation {operation1,operation2} --vcfinput 
 ```
+Please refer to ANNOVAR documentation for more information on how to run ANNOVAR.
 
 5. Run [D3b-AutoPVS1 v2.0.0](https://github.com/d3b-center/D3b-autoPVS1)
 ```
