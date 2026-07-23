@@ -109,12 +109,12 @@ bash run_autogvp.sh --vcf=data/test_pbta.single.vqsr.filtered.vep_105.vcf \
 
 ### AutoGVP script descriptions
 
-1. __Resolve conflicting ClinVar variants__. The Rscript `select-clinVar-submissions.R` takes as input ClinVar variant and submission summary files, and identifies variants with conflicting interpretations to be resolved in the following manner: 
+1. __Resolve conflicting ClinVar variants__. The Rscript `resolve-clinvar-interpretations.R` takes as input ClinVar variant and submission summary files, and identifies variants with conflicting interpretations to be resolved in the following manner: 
 
   - If a concept ID list is provided, submissions for conflicting variants are filtered based on association with any concept ID in provided list. If a single submission is retained for a variant, the final call is taken to resolve conflict. 
   - For remaining submissions associated with concept IDs, conflicts are resolved first by determining if a consensus/majority call exists among submissions. If not, a user-provided conflict resolution criterion is applied: either the call at latest date evaluated (the default) or the most severe call is taken (P > LP > VUS > LB > B). 
   - For variants with no submissions associated with concept IDs (if list provided), or else for all conflicting variants (if no list provided), conflicts are resolved by determining if consensus/majority call exists among submissions. 
-  - If no consensus call exists, the call at the latest date evaluated is taken. 
+  - If no consensus call exists, the latest date evaluated call (`--conflict_res "latest") or most severe call (`--conflict_res "most_severe")  is taken. 
 
 2. __Filter VCF file__. By default, `01-filter_vcf.sh` filters based on `FILTER` column (`PASS` or `.`). Other criteria can be specified by `filter_criteria` argument as follows:
 
@@ -124,21 +124,22 @@ filter_criteria='FORMAT/DP>=10 (FORMAT/AD[0:1-])/(FORMAT/DP)>=0.2 (gnomad_3_1_1_
 
 **NOTE:** As of [GATK 4.2.3.0](https://github.com/broadinstitute/gatk/pull/7471), the nomenclature for missing genotype calls has changed from `.` to `0` ([see blog post here](https://gatk.broadinstitute.org/hc/en-us/articles/6012243429531-GenotypeGVCFs-and-the-death-of-the-dot)). Because missing genotypes will have `FORMAT/DP` set to `0`, we **strongly recommend** including `FORMAT/DP>0` as a minimum filtering criteria to remove these variants.
 
-3. __Run Pathogenicity Assessment__. The R scripts `02-annotate_variants_CAVATICA_input.R` and `02-annotate_variants_custom_input.R` perform the following steps:
+3. __Update InterVar's ClinVar criteria__. By default, `update_intervar.R` is run to update filtered InterVar variant criteria using the provided ClinVar variant entries. PS1 and PM5 criteria are reassessed using ClinVar records supporting pathogenic or likely pathogenic missense variants at the same genomic location that result in the same (PS1) or a different (PM5) amino acid change. We recommend running this script to ensure that consistent ClinVar evidence is applied across all AutoGVP workflow steps; however, this behavior can be disabled by setting update_intervar = FALSE.
 
-  1. Read in ClinVar-annotated VCF file
-  2. Assign ClinVar stars based on `CLNREVSTAT`*
-  3. For ClinVar variants, report `CLINSIG` as final call; resolve ambiguous variants (`criteria_provided,_conflicting_interpretations`) by checking against ClinVar variant submission file
-  4. Identify variants that need further Intervar annotation and possible re-adjustment (variants with 0 stars or not in ClinVar database)
-  5. Load and merge ANNOVAR multianno, InterVar, and AutoPVS1 files
-  6. Create columns for `evidencePVS1`, `evidencePS`, `evidencePM`, `evidencePP`, `evidenceBP`, `evidencePM` and `evidenceBA1` (variables that may need re-adjusting) by parsing `InterVar: InterVar and Evidence` column
-  7. Adjust evidence columns based on AutoPVS1 `criterion` column
-  8. Report InterVar final call (if unadjusted) or final call based on re-calculated evidence variables (if adjusted)
-  9. Save output
+4. __Run Pathogenicity Assessment__. The R script `02-annotate_variants.R` performs the following steps:
 
-4. __Parse VCF file__. `03-parse_vcf.sh` converts the VCF file to a TSV file with INFO fields as tab-separated columns.
+  1. Load and parse input files (sample VCF, clinvar interpretations, updated intervar results, annovar, and autopvs1)
+  2. For ClinVar variants, assign ClinVar stars and report `ClinicalSignificance` as final call. 
+  3.  Identify variants that need further Intervar annotation (variants with 0 stars or not in ClinVar database)
+  4. Extract and parse ACMG/AMP evidence criteria from InterVar evidence 
+  5. Adjust ACMG evidence based on AutoPVS1: modify PVS1 strength according to AutoPVS1 criterion assignments, and reclassify evidence to alternative ACMG criteria (PS, PM, or PP) where appropriate.
+  6. Recalculate InterVar classifications for affected variants by applying ACMG/AMP decision rules using the updated evidence profile.
+  7. Determine final variant classification, prioritizing ClinVar classifications when available. 
+  8. Write the fully annotated and classified variant table including supporting evidence and variant metadata. 
 
-5. __Resolve gene annotations and produce final output files__ (`04-filter_gene_annoations.R`)
+5. __Parse VCF file__. `03-parse_vcf.sh` converts the VCF file to a TSV file with INFO fields as tab-separated columns.
+
+6. __Resolve gene annotations and produce final output files__ (`04-filter_gene_annoations.R`)
 
   1. Read in parsed VCF file, and select single VEP annotation based on `PICK` column (`PICK == 1`).
   See R script for criteria used to select pick transcripts.
