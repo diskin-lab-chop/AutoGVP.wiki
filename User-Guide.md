@@ -114,7 +114,7 @@ __NOTE__: by default, AutoGVP abridged and full output files will include column
   - If a concept ID list is provided, submissions for conflicting variants are filtered based on association with any concept ID in provided list. If a single submission is retained for a variant, the final call is taken to resolve conflict. 
   - For remaining submissions associated with concept IDs, conflicts are resolved first by determining if a consensus/majority call exists among submissions. If not, a user-provided conflict resolution criterion is applied: either the call at latest date evaluated (the default) or the most severe call is taken (P > LP > VUS > LB > B). 
   - For variants with no submissions associated with concept IDs (if list provided), or else for all conflicting variants (if no list provided), conflicts are resolved by determining if consensus/majority call exists among submissions. 
-  - If no consensus call exists, the latest date evaluated call (`--conflict_res "latest") or most severe call (`--conflict_res "most_severe")  is taken. 
+  - If no consensus call exists, the latest date evaluated call (`--conflict_res "latest"`) or most severe call (`--conflict_res "most_severe"`)  is taken. 
 
 2. __Filter VCF file__. By default, `01-filter_vcf.sh` filters based on `FILTER` column (`PASS` or `.`). Other criteria can be specified by `filter_criteria` argument as follows:
 
