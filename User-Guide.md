@@ -52,10 +52,10 @@ python autoPVS1_from_VEP_vcf.py --genome_version hg38 --vep_vcf test_VEP.vcf > t
 
 #### Run AutoGVP for the custom workflow
 
-1. Run `select-clinVar-submissions.R`:
+1. Run `resolve-clinvar-interpretations.R`:
 
 ```
-Rscript scripts/select-clinVar-submissions.R --variant_summary data/variant_summary.txt.gz --submission_summary data/submission_summary.txt.gz --outdir results --conceptID_list data/clinvar_cpg_concept_ids.txt --conflict_res "latest"
+Rscript scripts/resolve-clinvar-intepretations.R --variant_summary data/variant_summary_YYYY-MM.txt.gz --submission_summary data/submission_summary_YYYY-MM.txt.gz --outdir refs --conceptID_list refs/clinvar_<concept_cat>_concept_ids_YYYYMMDD.txt --conflict_res "latest"
 ```
 
 2. Run the AutoGVP wrapper script using `--workflow="custom"`.
