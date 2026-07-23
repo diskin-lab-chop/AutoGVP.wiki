@@ -58,22 +58,21 @@ python autoPVS1_from_VEP_vcf.py --genome_version hg38 --vep_vcf test_VEP.vcf > t
 Rscript scripts/resolve-clinvar-intepretations.R --variant_summary data/variant_summary_YYYY-MM.txt.gz --submission_summary data/submission_summary_YYYY-MM.txt.gz --outdir refs --conceptID_list refs/clinvar_<concept_cat>_concept_ids_YYYYMMDD.txt --conflict_res "latest"
 ```
 
-2. Run the AutoGVP wrapper script using `--workflow="custom"`.
+2. Run the AutoGVP wrapper script
 Example command:
 ```bash
-bash run_autogvp.sh --workflow="custom" \
---vcf=data/test_VEP.vcf \
+bash run_autogvp.sh --vcf=data/test_VEP.vcf \
 --filter_criteria=<filter criteria>
---clinvar=data/clinvar.vcf.gz \
 --intervar=data/test_VEP.hg38_multianno.txt.intervar \
 --multianno=data/test_VEP.vcf.hg38_multianno.txt \
 --autopvs1=data/test_autopvs1.txt \
+--hgvs4variation_file=data/hgvsv4variation-2026-07.txt.gz \
 --outdir=results \
 --out="test_custom" \
---selected_clinvar_submissions=results/ClinVar-selected-submissions.tsv \
---variant_summary=data/variant_summary.txt.gz \
---submission_summary=data/submission_summary.txt.gz \
---conceptIDs=data/clinvar_cpg_concept_ids.txt \
+--selected_clinvar_submissions=refs/resolved-clinvar-YYYY-MM.tsv \
+--variant_summary=data/variant_summary_YYYY-MM.txt.gz \
+--submission_summary=data/submission_summary_YYYY-MM.txt.gz \
+--conceptIDs=refs/clinvar_<concept_cat>_concept_ids_YYYYMMDD.txt \
 --conflict_res="latest"
 ```
 
@@ -83,26 +82,26 @@ bash run_autogvp.sh --workflow="custom" \
 1. Run the [Kids First Germline Annotation Workflow](https://github.com/kids-first/kf-germline-workflow/blob/v0.4.4/docs/GERMLINE_SNV_ANNOT_README.md) first.
 This workflow currently annotates variants with ClinVar (2022-05-07).
 2. Run the [Pathogenicity Preprocessing Workflow](https://github.com/d3b-center/D3b-Pathogenicity-Preprocessing), which performs ANNOVAR with InterVar and AutoPVS1 annotations.
-3. Run `select-clinVar-submissions.R`:
+3. Run `resolve-clinvar-interpretations.R`:
 
 ```
-Rscript scripts/select-clinVar-submissions.R --variant_summary data/variant_summary.txt.gz --submission_summary data/submission_summary.txt.gz --outdir results --conceptID_list data/clinvar_cpg_concept_ids.txt --conflict_res "latest"
+Rscript scripts/resolve-clinvar-intepretations.R --variant_summary data/variant_summary_YYYY-MM.txt.gz --submission_summary data/submission_summary_YYYY-MM.txt.gz --outdir refs --conceptID_list refs/clinvar_<concept_cat>_concept_ids_YYYYMMDD.txt --conflict_res "latest"
 ```
-4. Run AutoGVP wrapper script using `--workflow="cavatica"`.
+4. Run AutoGVP wrapper script
 Example command:
 ```bash
-bash run_autogvp.sh --workflow="cavatica" \
---vcf=data/test_pbta.single.vqsr.filtered.vep_105.vcf \
+bash run_autogvp.sh --vcf=data/test_pbta.single.vqsr.filtered.vep_105.vcf \
 --filter_criteria=<filter criteria> \
 --intervar=data/test_pbta.hg38_multianno.txt.intervar \
 --multianno=data/test_pbta.hg38_multianno.txt \
 --autopvs1=data/test_pbta.autopvs1.tsv \
+--hgvs4variation_file=data/hgvsv4variation-2026-07.txt.gz \
 --outdir=results \
 --out="test_pbta" \
---selected_clinvar_submissions=results/ClinVar-selected-submissions.tsv \
---variant_summary=data/variant_summary.txt.gz \
---submission_summary=data/submission_summary.txt.gz \
---conceptIDs=data/clinvar_cpg_concept_ids.txt \
+--selected_clinvar_submissions=refs/resolved-clinvar-YYYY-MM.tsv \
+--variant_summary=data/variant_summary_YYYY-MM.txt.gz \
+--submission_summary=data/submission_summary_YYYY-MM.txt.gz \
+--conceptIDs=refs/clinvar_<concept_cat>_concept_ids_YYYYMMDD.txt \
 --conflict_res="latest"
 ```
 
