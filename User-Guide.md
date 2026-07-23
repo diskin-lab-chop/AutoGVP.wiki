@@ -48,9 +48,8 @@ Please refer to ANNOVAR documentation for more information on how to run ANNOVAR
 ```
 python autoPVS1_from_VEP_vcf.py --genome_version hg38 --vep_vcf test_VEP.vcf > test_autopvs1.txt
 ```
-6. _Optional_: provide a ClinVar VCF file. If not supplied by the user, the most recent ClinVar file will be downloaded with `download_db_files.sh` and used in AutoGVP.
 
-#### Run AutoGVP for the custom workflow
+#### Run AutoGVP with custom workflow input
 
 1. Run `resolve-clinvar-interpretations.R`:
 
