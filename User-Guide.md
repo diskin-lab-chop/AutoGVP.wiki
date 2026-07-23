@@ -104,7 +104,7 @@ bash run_autogvp.sh --vcf=data/test_pbta.single.vqsr.filtered.vep_105.vcf \
 --conflict_res="latest"
 ```
 
-
+__NOTE__: by default, AutoGVP abridged and full output files will include columns defined in `data/output_colnames_default.tsv`. You can update the column names included in each output version by supplying a modified version of this file to the `--output_colnames` argument. 
 ***
 
 ### AutoGVP script descriptions
