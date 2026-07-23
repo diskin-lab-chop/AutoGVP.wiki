@@ -128,8 +128,8 @@ filter_criteria='FORMAT/DP>=10 (FORMAT/AD[0:1-])/(FORMAT/DP)>=0.2 (gnomad_3_1_1_
 
 4. __Run Pathogenicity Assessment__. The R script `02-annotate_variants.R` performs the following steps:
 
-  1. Load and parse input files (sample VCF, clinvar interpretations, updated intervar results, annovar, and autopvs1)
-  2. For ClinVar variants, assign ClinVar stars and report `ClinicalSignificance` as final call. 
+    1. Load and parse input files (sample VCF, clinvar interpretations, updated intervar results, annovar, and autopvs1)
+    2. For ClinVar variants, assign ClinVar stars and report `ClinicalSignificance` as final call. 
   3.  Identify variants that need further Intervar annotation (variants with 0 stars or not in ClinVar database)
   4. Extract and parse ACMG/AMP evidence criteria from InterVar evidence 
   5. Adjust ACMG evidence based on AutoPVS1: modify PVS1 strength according to AutoPVS1 criterion assignments, and reclassify evidence to alternative ACMG criteria (PS, PM, or PP) where appropriate.
