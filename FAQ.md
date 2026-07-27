@@ -15,9 +15,11 @@ We provide June 2026 versions of ClinVar variant and submission summary files vi
 Alternatively, you can place any version of these files in the `data/` directory and supply these as arguments when running AutoGVP. 
 
 #### Why do you recommend lift over of AutoPVS1 gene symbols if not using VEP v104?
-As of AutoGVP v.0.4.1, AutoPVS1 hg38 uses gene symbols from VEP 104.
+As of AutoGVP v2.0.1, AutoPVS1 hg38 uses gene symbols from VEP 104.
 Therefore, we recommended to either run VEP v104 to ensure optimal tool compatibility. 
 Alternatively, if using VEP > v104, we recommend to lift over the gene symbols in the `PVS1.level` file located in the AutoPVS1 data folder using this [custom python script](https://github.com/d3b-center/D3b-DGD-Collaboration/blob/main/scripts/update_gene_symbols.py) where `hgnc_tsv` is the gene name database TSV file from the monthly HGNC server [here](https://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/tsv/). 
+
+Alternatively, [D3b-AutoPVS1 v2.0.0](https://github.com/d3b-center/D3b-autoPVS1) has been modified to use VEP 105 symbols, so this is a more straightforward run option if your VCFs are annotated with v105. 
 
 Example command, with results used to replace `PVS1.level` file:
 ```python
