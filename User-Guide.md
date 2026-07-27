@@ -1,7 +1,7 @@
 ### AutoGVP input requirements
 
 #### It is recommended to place all input files into the `data/` folder:
-- VEP-, ANNOVAR-, and ClinVar annotated VCF file with multiallelic sites split (`*VEP.vcf`)
+- VEP-, and ANNOVAR-annotated VCF file with multiallelic sites split (`*VEP.vcf`)
 - ANNOVAR multianno file (`*hg38_multianno.txt`)
 - InterVar file (`*intervar.hg38_multianno.txt.intervar`)
 - AutoPVS1 file (`*autopvs1.txt`)
@@ -44,10 +44,11 @@ perl table_annovar.pl data/test_VEP.vcf --buildver {your_favorite_build_version}
 ```
 Please refer to ANNOVAR documentation for more information on how to run ANNOVAR.
 
-5. Run [D3b-AutoPVS1 v2.0.0](https://github.com/d3b-center/D3b-autoPVS1)
+5. Run AutoPVS1. This can be run using [D3b-AutoPVS1 v2.0.0](https://github.com/d3b-center/D3b-autoPVS1), but please note this requires VEP 105 gene annotations. 
 ```
 python autoPVS1_from_VEP_vcf.py --genome_version hg38 --vep_vcf test_VEP.vcf > test_autopvs1.txt
 ```
+
 
 #### Run AutoGVP with custom workflow input
 
